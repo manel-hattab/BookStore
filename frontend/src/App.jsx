@@ -11,6 +11,10 @@ import Cart from './pages/Cart';
 import Checkout from './pages/Checkout';
 import MyOrders from './pages/MyOrders';
 import Profile from './pages/Profile';
+import AdminDashboard from './pages/AdminDashboard';
+import BookForm from './pages/BookForm';
+import CategoryManagement from './pages/CategoryManagement';
+import OrderManagement from './pages/OrderManagement';
 
 export default function App() {
   return (
@@ -25,6 +29,11 @@ export default function App() {
         <Route path="checkout" element={<ProtectedRoute><Checkout /></ProtectedRoute>} />
         <Route path="orders" element={<ProtectedRoute><MyOrders /></ProtectedRoute>} />
         <Route path="profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
+        <Route path="admin" element={<ProtectedRoute adminOnly><AdminDashboard /></ProtectedRoute>} />
+        <Route path="admin/books/new" element={<ProtectedRoute adminOnly><BookForm /></ProtectedRoute>} />
+        <Route path="admin/books/:id/edit" element={<ProtectedRoute adminOnly><BookForm /></ProtectedRoute>} />
+        <Route path="admin/categories" element={<ProtectedRoute adminOnly><CategoryManagement /></ProtectedRoute>} />
+        <Route path="admin/orders" element={<ProtectedRoute adminOnly><OrderManagement /></ProtectedRoute>} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

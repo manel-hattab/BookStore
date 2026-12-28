@@ -22,6 +22,7 @@ export default function Navbar() {
           <NavLink to="/cart" className="nav-link">Panier</NavLink>
         {user && <NavLink to="/orders" className="nav-link">Mes commandes</NavLink>}
         {user && <NavLink to="/profile" className="nav-link">Profil</NavLink>}
+        {user?.role === 'admin' && <NavLink to="/admin" className="nav-link">Admin</NavLink>}
           {user ? (
             <button onClick={handleLogout}>Déconnexion ({user.name})</button>
           ) : (
