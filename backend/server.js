@@ -13,6 +13,8 @@ app.use(express.json());
 app.use('/api/users', require('./routes/userRoutes'));
 app.use('/api/categories', require('./routes/categoryRoutes'));
 app.use('/api/books', require('./routes/bookRoutes'));
+app.use('/api/profile', require('./routes/profileRoutes'));
+app.use('/api/orders', require('./routes/orderRoutes'));
 
 app.get('/', (req, res) => {
   res.status(200).json({ message: 'API BookStore en ligne' });
