@@ -5,7 +5,7 @@ async function connectDB(uri) {
     throw new Error('MONGODB_URI est absente du fichier .env');
   }
   await mongoose.connect(uri);
-  console.log('Connexion à MongoDB Atlas réussie');
+  console.log('Connexion à MongoDB réussie');
 }
 
 module.exports = connectDB;
