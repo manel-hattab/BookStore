@@ -7,5 +7,7 @@ router.post('/register', userController.registerUser);
 router.post('/login', userController.loginUser);
 router.get('/me', protect, userController.getMe);
 router.get('/', protect, adminOnly, userController.getAllUsers);
+router.put('/:id/role', protect, adminOnly, userController.updateUserRole);
+router.delete('/:id', protect, adminOnly, userController.deleteUser);
 
 module.exports = router;

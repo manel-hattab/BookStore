@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import api from '../services/api';
+import api from '../../services/api';
 
 export default function CategoryManagement() {
   const [categories, setCategories] = useState([]);
@@ -28,10 +28,10 @@ export default function CategoryManagement() {
     }
   };
 
-  const handleDelete = async (id) => {
-    if (!window.confirm('Supprimer cette catégorie ?')) return;
+  const handleDelete = async (category) => {
+    if (!window.confirm(`Supprimer « ${category.name} » ?`)) return;
     try {
-      await api.delete(`/categories/${id}`);
+      await api.delete(`/categories/${category._id}`);
       reset();
       load();
     } catch (err) {
@@ -40,20 +40,30 @@ export default function CategoryManagement() {
   };
 
   return (
-    <div className="form">
-      <h2>Catégories</h2>
+    <div>
+      <h2>Gestion des catégories</h2>
       {error && <p className="error">{error}</p>}
-      <form className="form" onSubmit={handleSubmit}>
-        <input placeholder="Nom" required value={name} onChange={(e) => setName(e.target.value)} />
+      <form className="inline-form" onSubmit={handleSubmit}>
+        <input placeholder="Nom de la catégorie" required value={name} onChange={(e) => setName(e.target.value)} />
         <button type="submit" className="btn-primary">{editId ? 'Modifier' : 'Ajouter'}</button>
+        {editId && <button type="button" onClick={reset}>Annuler</button>}
       </form>
-      {categories.map((c) => (
-        <div key={c._id} className="card">
-          <p>{c.name}</p>
-          <button onClick={() => { setEditId(c._id); setName(c.name); }}>Modifier</button>{' '}
-          <button onClick={() => handleDelete(c._id)}>Supprimer</button>
-        </div>
-      ))}
+      <div className="table-wrap">
+        <table>
+          <thead><tr><th>Nom</th><th>Actions</th></tr></thead>
+          <tbody>
+            {categories.map((c) => (
+              <tr key={c._id}>
+                <td>{c.name}</td>
+                <td className="actions">
+                  <button onClick={() => { setEditId(c._id); setName(c.name); }}>Modifier</button>
+                  <button className="btn-danger" onClick={() => handleDelete(c)}>Supprimer</button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }

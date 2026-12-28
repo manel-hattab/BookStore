@@ -1,6 +1,9 @@
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const User = require('../models/userModel');
+const Profile = require('../models/profileModel');
+const Order = require('../models/orderModel');
+const handleError = require('../utils/handleError');
 
 const generateToken = (id, role) =>
   jwt.sign({ id, role }, process.env.JWT_SECRET, { expiresIn: '1d' });
@@ -30,8 +33,7 @@ const registerUser = async (req, res) => {
 
     return res.status(201).json(authResponse(user));
   } catch (err) {
-    const status = err.name === 'ValidationError' ? 400 : 500;
-    return res.status(status).json({ message: err.message });
+    return handleError(res, err);
   }
 };
 
@@ -50,7 +52,7 @@ const loginUser = async (req, res) => {
 
     return res.status(200).json(authResponse(user));
   } catch (err) {
-    return res.status(500).json({ message: err.message });
+    return handleError(res, err);
   }
 };
 
@@ -58,11 +60,50 @@ const getMe = (req, res) => res.status(200).json(req.user);
 
 const getAllUsers = async (req, res) => {
   try {
-    const users = await User.find().select('-password');
-    return res.status(200).json(users);
+    return res.status(200).json(await User.find().select('-password'));
   } catch (err) {
-    return res.status(500).json({ message: err.message });
+    return handleError(res, err);
   }
 };
 
-module.exports = { registerUser, loginUser, getMe, getAllUsers };
+const updateUserRole = async (req, res) => {
+  try {
+    const { role } = req.body || {};
+    if (!['user', 'admin'].includes(role)) {
+      return res.status(400).json({ message: 'Rôle invalide' });
+    }
+    if (req.params.id === req.user._id.toString()) {
+      return res.status(400).json({ message: 'Vous ne pouvez pas changer votre propre rôle' });
+    }
+
+    const user = await User.findById(req.params.id).select('-password');
+    if (!user) return res.status(404).json({ message: 'Utilisateur introuvable' });
+
+    user.role = role;
+    await user.save({ validateModifiedOnly: true });
+    return res.status(200).json(user);
+  } catch (err) {
+    return handleError(res, err);
+  }
+};
+
+const deleteUser = async (req, res) => {
+  try {
+    if (req.params.id === req.user._id.toString()) {
+      return res.status(400).json({ message: 'Vous ne pouvez pas supprimer votre compte' });
+    }
+    if (await Order.exists({ user: req.params.id })) {
+      return res.status(400).json({ message: 'Cet utilisateur a des commandes' });
+    }
+
+    const user = await User.findByIdAndDelete(req.params.id);
+    if (!user) return res.status(404).json({ message: 'Utilisateur introuvable' });
+
+    await Profile.deleteOne({ user: user._id });
+    return res.status(200).json({ message: 'Utilisateur supprimé' });
+  } catch (err) {
+    return handleError(res, err);
+  }
+};
+
+module.exports = { registerUser, loginUser, getMe, getAllUsers, updateUserRole, deleteUser };

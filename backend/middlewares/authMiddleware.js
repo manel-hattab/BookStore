@@ -24,7 +24,12 @@ const protect = async (req, res, next) => {
 
 const adminOnly = (req, res, next) => {
   if (req.user && req.user.role === 'admin') return next();
-  return res.status(403).json({ message: 'Accès réservé à l\'administrateur' });
+  return res.status(403).json({ message: "Accès réservé à l'administrateur" });
 };
 
-module.exports = { protect, adminOnly };
+const customerOnly = (req, res, next) => {
+  if (req.user && req.user.role === 'user') return next();
+  return res.status(403).json({ message: 'Accès réservé aux clients' });
+};
+
+module.exports = { protect, adminOnly, customerOnly };

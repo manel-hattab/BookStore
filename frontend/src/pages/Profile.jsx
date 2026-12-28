@@ -1,40 +1,76 @@
 import { useState, useEffect } from 'react';
+import { useSelector } from 'react-redux';
 import api from '../services/api';
 
+const toForm = (data) => ({
+  phone: data?.phone || '',
+  address: data?.address || '',
+  image: data?.image || ''
+});
+
 export default function Profile() {
-  const [form, setForm] = useState({ phone: '', address: '', image: '' });
+  const user = useSelector((state) => state.auth.user);
+  const [profile, setProfile] = useState(toForm(null)); // données enregistrées
+  const [form, setForm] = useState(toForm(null));       // données en cours de saisie
+  const [editing, setEditing] = useState(false);
   const [message, setMessage] = useState('');
+  const [error, setError] = useState('');
 
   useEffect(() => {
     api.get('/profile')
-      .then((res) => setForm({
-        phone: res.data?.phone || '',
-        address: res.data?.address || '',
-        image: res.data?.image || ''
-      }))
-      .catch(() => setMessage('Impossible de charger le profil'));
+      .then((res) => setProfile(toForm(res.data)))
+      .catch(() => setError('Impossible de charger le profil'));
   }, []);
+
+  const startEditing = () => {
+    setForm(profile);
+    setMessage('');
+    setError('');
+    setEditing(true);
+  };
 
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await api.put('/profile', form);
-      setMessage('Profil enregistré');
+      const res = await api.put('/profile', form);
+      setProfile(toForm(res.data));
+      setEditing(false); // retour à l'affichage du profil
+      setError('');
+      setMessage('Votre profil a bien été enregistré');
     } catch (err) {
-      setMessage(err.response?.data?.message || 'Erreur');
+      setError(err.response?.data?.message || 'Erreur');
     }
   };
 
+  if (editing) {
+    return (
+      <form className="form" onSubmit={handleSubmit}>
+        <h2>Modifier mon profil</h2>
+        {error && <p className="error">{error}</p>}
+        <input name="phone" placeholder="Téléphone (8 chiffres)" value={form.phone} onChange={handleChange} />
+        <input name="address" placeholder="Adresse" value={form.address} onChange={handleChange} />
+        <input name="image" placeholder="Lien de la photo" value={form.image} onChange={handleChange} />
+        <button type="submit" className="btn-primary">Enregistrer</button>
+        <button type="button" onClick={() => { setEditing(false); setError(''); }}>Annuler</button>
+      </form>
+    );
+  }
+
   return (
-    <form className="form" onSubmit={handleSubmit}>
+    <div className="form">
       <h2>Mon profil</h2>
-      {message && <p>{message}</p>}
-      <input name="phone" placeholder="Téléphone (8 chiffres)" value={form.phone} onChange={handleChange} />
-      <input name="address" placeholder="Adresse" value={form.address} onChange={handleChange} />
-      <input name="image" placeholder="Lien de la photo" value={form.image} onChange={handleChange} />
-      <button type="submit" className="btn-primary">Enregistrer</button>
-    </form>
+      {message && <p className="success">{message}</p>}
+      {error && <p className="error">{error}</p>}
+      <div className="card">
+        {profile.image && <img className="avatar" src={profile.image} alt={user.name} />}
+        <p><strong>Nom :</strong> {user.name}</p>
+        <p><strong>Email :</strong> {user.email}</p>
+        <p><strong>Téléphone :</strong> {profile.phone || 'Non renseigné'}</p>
+        <p><strong>Adresse :</strong> {profile.address || 'Non renseignée'}</p>
+      </div>
+      <button className="btn-primary" onClick={startEditing}>Modifier</button>
+    </div>
   );
 }
