@@ -154,7 +154,6 @@ CLIENT_URL=
 
 - `VITE_API_URL` : URL de base de l’API, avec le préfixe `/api` (par exemple `http://localhost:5000/api`).
 
-Ne publiez jamais les fichiers `.env` ou leurs valeurs. Ils sont exclus du dépôt par `.gitignore`.
 
 ## API
 
@@ -198,18 +197,3 @@ Le dépôt contient une configuration Vercel (`frontend/vercel.json`) pour redir
 2. **Render ou équivalent** : déployer le dossier `backend`, utiliser `npm install` pour l’installation et `npm start` pour lancer le serveur ; définir `PORT`, `MONGODB_URI`, `JWT_SECRET` et `CLIENT_URL`.
 3. **Vercel ou équivalent** : déployer le dossier `frontend`, utiliser `npm run build` avec `dist` comme répertoire de sortie et définir `VITE_API_URL` avec l’URL publique de l’API suivie de `/api`.
 4. Vérifier que `CLIENT_URL` correspond exactement à l’origine publique de l’interface et tester l’inscription, la connexion, la consultation du catalogue et le parcours de commande.
-
-## Correspondance avec le cahier des charges
-
-| Exigence | État observé dans le projet |
-| --- | --- |
-| Stack MERN et architecture modulaire | Présentes : React, Express, Mongoose, dossiers `routes/`, `controllers/`, `models/` et `middlewares/`. |
-| Cinq modèles Mongoose | Présents : `User`, `Profile`, `Category`, `Book` et `Order`. |
-| Authentification, hachage et rôles | Implémentés avec JWT, `bcryptjs` et les rôles `user` / `admin`. |
-| Contrôle des routes privées | Implémenté dans le middleware `protect`, avec restrictions par rôle. |
-| Chargement de relations avec `populate()` | Utilisé dans les contrôleurs des livres, profils et commandes. |
-| Relation plusieurs-à-plusieurs demandée | Les commandes contiennent un tableau de lignes `items`, dont chaque `book` est une référence `ObjectId` vers `Book`. Cela représente le lien commande–livres, mais ce n’est pas un tableau direct d’ObjectIds ; à confirmer avec l’enseignant si cette forme satisfait l’exigence exacte du cours. |
-| Techniques React du cours | Le projet utilise composants, hooks, React Router, formulaires, Redux Toolkit, Axios, intercepteurs et affichage conditionnel. |
-| Déploiement public Atlas + API + front-end | À configurer et à vérifier dans les comptes d’hébergement ; aucune URL de production n’est documentée ici. |
-
-Ce README décrit le code présent dans le dépôt. Les URL de production, un éventuel compte administrateur de démonstration et les captures d’écran peuvent être ajoutés une fois préparés, sans publier de secrets.
