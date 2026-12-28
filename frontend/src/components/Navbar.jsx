@@ -18,6 +18,7 @@ export default function Navbar() {
         <strong>BookStore</strong>
         <nav style={{ display: 'flex', gap: '8px' }}>
           <NavLink to="/" end className="nav-link">Accueil</NavLink>
+          <NavLink to="/books" className="nav-link">Livres</NavLink>
           {user ? (
             <button onClick={handleLogout}>Déconnexion ({user.name})</button>
           ) : (
