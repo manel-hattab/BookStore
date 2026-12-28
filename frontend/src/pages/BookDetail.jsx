@@ -1,9 +1,12 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import api from '../services/api';
+import { useDispatch } from 'react-redux';
+import { addToCart } from '../redux/cartSlice';
 
 export default function BookDetail() {
   const { id } = useParams();
+  const dispatch = useDispatch();
   const [book, setBook] = useState(null);
   const [loading, setLoading] = useState(true);
 
@@ -25,6 +28,10 @@ export default function BookDetail() {
       <p>{book.description}</p>
       <p><strong>{book.price} DT</strong></p>
       <p>{book.stock > 0 ? `En stock : ${book.stock}` : 'Rupture de stock'}</p>
+      <button className="btn-primary" disabled={book.stock === 0}
+  onClick={() => dispatch(addToCart(book))}>
+  Ajouter au panier
+</button>
       <Link to="/books">Retour à la liste</Link>
     </article>
   );

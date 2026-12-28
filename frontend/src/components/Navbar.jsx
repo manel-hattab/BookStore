@@ -19,6 +19,9 @@ export default function Navbar() {
         <nav style={{ display: 'flex', gap: '8px' }}>
           <NavLink to="/" end className="nav-link">Accueil</NavLink>
           <NavLink to="/books" className="nav-link">Livres</NavLink>
+          <NavLink to="/cart" className="nav-link">Panier</NavLink>
+        {user && <NavLink to="/orders" className="nav-link">Mes commandes</NavLink>}
+        {user && <NavLink to="/profile" className="nav-link">Profil</NavLink>}
           {user ? (
             <button onClick={handleLogout}>Déconnexion ({user.name})</button>
           ) : (
