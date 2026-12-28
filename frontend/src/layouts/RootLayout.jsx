@@ -6,7 +6,7 @@ export default function RootLayout() {
   return (
     <>
       <Navbar />
-      <main className="container" style={{ padding: '28px 16px', minHeight: '75vh' }}>
+      <main className="container page">
         <Outlet />
       </main>
       <Footer />

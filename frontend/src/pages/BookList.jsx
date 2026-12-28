@@ -31,7 +31,7 @@ export default function BookList() {
   return (
     <div>
       <h2>Livres ({filtered.length})</h2>
-      <div className="form" style={{ margin: '16px 0' }}>
+      <div className="filters">
         <input placeholder="Rechercher un titre"
           value={search} onChange={(e) => setSearch(e.target.value)} />
         <select value={category} onChange={(e) => setCategory(e.target.value)}>
