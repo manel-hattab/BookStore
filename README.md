@@ -13,7 +13,6 @@ Application de librairie en ligne réalisée avec la stack MERN. Les visiteurs p
 - [API](#api)
 - [Sécurité et rôles](#sécurité-et-rôles)
 - [Déploiement](#déploiement)
-- [Correspondance avec le cahier des charges](#correspondance-avec-le-cahier-des-charges)
 
 ## Fonctionnalités
 
