@@ -11,6 +11,8 @@ const PORT = process.env.PORT || 5000;
 app.use(cors({ origin: process.env.CLIENT_URL }));
 app.use(express.json());
 app.use('/api/users', require('./routes/userRoutes'));
+app.use('/api/categories', require('./routes/categoryRoutes'));
+app.use('/api/books', require('./routes/bookRoutes'));
 
 app.get('/', (req, res) => {
   res.status(200).json({ message: 'API BookStore en ligne' });
