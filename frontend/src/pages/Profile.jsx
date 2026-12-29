@@ -85,7 +85,7 @@ const handleDelete = async () => {
         <p><strong>Adresse :</strong> {profile.address || 'Non renseignée'}</p>
       </div>
       <button className="btn-primary" onClick={startEditing}>Modifier</button>
-      <button className="btn-danger" onClick={handleDelete}>Supprimer mon compte</button>)}
+      <button className="btn-danger" onClick={handleDelete}>Supprimer mon compte</button>
     </div>
   );
 }
