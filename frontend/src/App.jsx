@@ -37,8 +37,6 @@ export default function App() {
         <Route path="categories" element={<CategoryManagement />} />
         <Route path="orders" element={<OrderManagement />} />
         <Route path="users" element={<UserManagement />} />
-        <Route path="about" element={<APropos />} />
-        <Route path="contact" element={<Contact />} />
         <Route path="*" element={<NotFound />} />
       </Route>
 

@@ -5,6 +5,5 @@ const { protect } = require('../middlewares/authMiddleware');
 
 router.get('/', protect, c.getMyProfile);
 router.put('/', protect, c.updateMyProfile);
-router.delete('/', protect, c.deleteMyProfile);
 
 module.exports = router;

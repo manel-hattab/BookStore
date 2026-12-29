@@ -2,6 +2,9 @@
 
 Application de librairie en ligne réalisée avec la stack MERN. Les visiteurs peuvent parcourir les livres et les catégories ; les clients peuvent créer un compte, gérer leur panier et leurs commandes ; l’administration permet de gérer le catalogue, les commandes et les utilisateurs.
 
+- **Application en ligne :** https://book-store-five-hazel.vercel.app
+- **API en ligne :** https://bookstore-4dto.onrender.com
+
 ## Sommaire
 
 - [Fonctionnalités](#fonctionnalités)
@@ -24,6 +27,7 @@ Application de librairie en ligne réalisée avec la stack MERN. Les visiteurs p
 - Panier conservé dans le navigateur.
 - Passage de commande avec adresse de livraison et consultation de ses commandes.
 - Consultation et modification du profil.
+- Suppression de son compte.
 
 ### Espace administrateur
 
@@ -40,7 +44,7 @@ Application de librairie en ligne réalisée avec la stack MERN. Les visiteurs p
 | Back-end | Node.js, Express 5 |
 | Base de données | MongoDB, Mongoose |
 | Authentification | JSON Web Token (JWT), bcryptjs |
-| Hébergement prévu | MongoDB Atlas, Render (API), Vercel (interface) |
+| Hébergement | MongoDB Atlas, Render (API), Vercel (interface) |
 
 ## Architecture
 
@@ -166,6 +170,7 @@ Toutes les routes métier sont préfixées par `/api`. Sauf mention contraire, l
 | `GET` | `/api/users` | Admin | Lister les utilisateurs |
 | `PUT` | `/api/users/:id/role` | Admin | Modifier le rôle d’un utilisateur |
 | `DELETE` | `/api/users/:id` | Admin | Supprimer un utilisateur |
+| `DELETE` | `/api/users/me` | Client connecté | Supprimer son compte |
 | `GET` | `/api/books` | Public | Lister les livres |
 | `GET` | `/api/books/:id` | Public | Consulter un livre |
 | `POST`, `PUT`, `DELETE` | `/api/books` et `/api/books/:id` | Admin | Gérer le catalogue |
@@ -190,7 +195,7 @@ Pour les essais, prévoyez un compte administrateur : l’inscription publique n
 
 ## Déploiement
 
-Le dépôt contient une configuration Vercel (`frontend/vercel.json`) pour rediriger les routes de l’application React. Les adresses de production ne sont pas renseignées dans le code ; le déploiement doit être configuré dans les services d’hébergement.
+Le dépôt contient une configuration Vercel (`frontend/vercel.json`) pour rediriger les routes de l’application React.
 
 1. **MongoDB Atlas** : créer une base et définir son URI dans `MONGODB_URI` côté API.
 2. **Render ou équivalent** : déployer le dossier `backend`, utiliser `npm install` pour l’installation et `npm start` pour lancer le serveur ; définir `PORT`, `MONGODB_URI`, `JWT_SECRET` et `CLIENT_URL`.

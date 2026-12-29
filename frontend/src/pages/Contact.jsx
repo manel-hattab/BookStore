@@ -2,7 +2,7 @@ export default function Contact() {
   return (
     <div className="card">
       <h2>Contact</h2>
-      <p>Email : <a href="mailto:votre.email@exemple.com">manel.hattab8@gmail.com</a></p>
+      <a href="mailto:manel.hattab8@gmail.com">manel.hattab8@gmail.com</a>
       <p>Adresse : Sousse, Tunisie</p>
     </div>
   );
