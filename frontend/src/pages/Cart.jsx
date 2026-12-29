@@ -1,6 +1,30 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
 import { setQuantity, removeFromCart } from '../redux/cartSlice';
+
+function QuantityInput({ item }) {
+  const dispatch = useDispatch();
+  const [value, setValue] = useState(String(item.quantity)); // texte affiché
+
+  const handleChange = (e) => {
+    const text = e.target.value;
+    setValue(text);
+
+    const number = Number(text);
+    if (Number.isInteger(number) && number >= 1) {
+      const quantity = Math.min(number, item.stock);
+      dispatch(setQuantity({ _id: item._id, quantity }));
+      if (number > item.stock) setValue(String(quantity));
+    }
+  };
+
+  return (
+    <input type="number" min="1" max={item.stock} value={value}
+      onChange={handleChange}
+      onBlur={() => setValue(String(item.quantity))} />
+  );
+}
 
 export default function Cart() {
   const items = useSelector((state) => state.cart.items);
@@ -16,8 +40,8 @@ export default function Cart() {
         <div key={i._id} className="card">
           <h3>{i.title}</h3>
           <p>{i.price} DT</p>
-          <input type="number" min="1" max={i.stock} value={i.quantity}
-            onChange={(e) => dispatch(setQuantity({ _id: i._id, quantity: Number(e.target.value) }))} />
+          <QuantityInput item={i} />
+          <p className="muted">Stock disponible : {i.stock}</p>
           <button onClick={() => dispatch(removeFromCart(i._id))}>Retirer</button>
         </div>
       ))}
