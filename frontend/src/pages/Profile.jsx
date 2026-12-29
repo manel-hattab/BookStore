@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
-import { useSelector } from 'react-redux';
+import { useSelector, useDispatch } from 'react-redux';
+import { logout } from '../redux/authSlice';
 import api from '../services/api';
 
 const toForm = (data) => ({
@@ -10,6 +11,7 @@ const toForm = (data) => ({
 
 export default function Profile() {
   const user = useSelector((state) => state.auth.user);
+  const dispatch = useDispatch();
   const [profile, setProfile] = useState(toForm(null)); // données enregistrées
   const [form, setForm] = useState(toForm(null));       // données en cours de saisie
   const [editing, setEditing] = useState(false);
@@ -44,6 +46,18 @@ export default function Profile() {
     }
   };
 
+const handleDelete = async () => {
+  if (!window.confirm('Supprimer définitivement votre compte ?')) return;
+  try {
+    await api.delete('/users/me');
+    dispatch(logout());
+    window.location.assign('/');
+  } catch (err) {
+    setMessage('');
+    setError(err.response?.data?.message || 'Erreur de suppression');
+  }
+};
+
   if (editing) {
     return (
       <form className="form" onSubmit={handleSubmit}>
@@ -71,6 +85,8 @@ export default function Profile() {
         <p><strong>Adresse :</strong> {profile.address || 'Non renseignée'}</p>
       </div>
       <button className="btn-primary" onClick={startEditing}>Modifier</button>
+      {(profile.phone || profile.address || profile.image) && (
+<button className="btn-danger" onClick={handleDelete}>Supprimer mon compte</button>)}
     </div>
   );
 }

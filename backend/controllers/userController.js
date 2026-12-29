@@ -106,4 +106,21 @@ const deleteUser = async (req, res) => {
   }
 };
 
-module.exports = { registerUser, loginUser, getMe, getAllUsers, updateUserRole, deleteUser };
+
+const deleteMyAccount = async (req, res) => {
+  try {
+    const activeOrder = await Order.exists({
+      user: req.user._id,
+      status: { $in: ['en_attente', 'confirmee', 'expediee'] }
+    });
+    if (activeOrder) {
+      return res.status(400).json({ message: 'Vous avez une commande en cours' });
+    }
+
+    await Profile.deleteOne({ user: req.user._id });
+    await User.findByIdAndDelete(req.user._id);
+    return res.status(200).json({ message: 'Compte supprimé' });
+  } catch (err) {
+    return handleError(res, err);
+  }
+};module.exports = { registerUser, loginUser, getMe, getAllUsers, updateUserRole, deleteUser, deleteMyAccount };

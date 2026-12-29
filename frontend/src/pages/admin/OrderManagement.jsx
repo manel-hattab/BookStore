@@ -42,7 +42,7 @@ export default function OrderManagement() {
             {orders.map((o) => (
               <tr key={o._id}>
                 <td>{new Date(o.createdAt).toLocaleDateString('fr-FR')}</td>
-                <td>{o.user?.name}<br /><span className="muted">{o.user?.email}</span></td>
+                <td>{o.user ? <>{o.user.name}<br /><span className="muted">{o.user.email}</span></> : 'Compte supprimé'}</td>
                 <td>{o.items.map((i) => <div key={i._id}>{i.book?.title} x {i.quantity}</div>)}</td>
                 <td>{o.deliveryAddress}</td>
                 <td>{o.totalPrice} DT</td>

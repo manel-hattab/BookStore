@@ -27,5 +27,13 @@ const updateMyProfile = async (req, res) => {
     return handleError(res, err);
   }
 };
-
-module.exports = { getMyProfile, updateMyProfile };
+    const deleteMyProfile = async (req, res) => {
+  try {
+    const profile = await Profile.findOneAndDelete({ user: req.user._id });
+    if (!profile) return res.status(404).json({ message: 'Aucun profil à supprimer' });
+    return res.status(200).json({ message: 'Profil supprimé' });
+  } catch (err) {
+    return handleError(res, err);
+  }
+};
+module.exports = { getMyProfile, updateMyProfile, deleteMyProfile };
