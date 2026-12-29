@@ -76,5 +76,20 @@ const updateOrderStatus = async (req, res) => {
     return handleError(res, err);
   }
 };
+const cancelMyOrder = async (req, res) => {
+  try {
+    // Modifie seulement si la commande est à moi ET encore en attente
+    const order = await Order.findOneAndUpdate(
+      { _id: req.params.id, user: req.user._id, status: 'en_attente' },
+      { status: 'annulee' }
+    );
+    if (!order) throw badRequest('Cette commande ne peut plus être annulée');
 
-module.exports = { createOrder, getMyOrders, getAllOrders, updateOrderStatus };
+    await restoreStock(order.items);
+    return res.status(200).json({ message: 'Commande annulée' });
+  } catch (err) {
+    return handleError(res, err);
+  }
+};
+
+module.exports = { createOrder, getMyOrders, getAllOrders, updateOrderStatus, cancelMyOrder };
