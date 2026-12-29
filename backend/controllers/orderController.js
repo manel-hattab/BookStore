@@ -30,6 +30,7 @@ const createOrder = async (req, res) => {
 
     const totalPrice = reserved.reduce((sum, i) => sum + i.price * i.quantity, 0);
     const order = await Order.create({
+      books: reserved.map((i) => i.book),
       user: req.user._id, items: reserved, totalPrice, deliveryAddress
     });
     return res.status(201).json(order);
@@ -42,6 +43,7 @@ const createOrder = async (req, res) => {
 const getMyOrders = async (req, res) => {
   try {
     const orders = await Order.find({ user: req.user._id })
+      .populate('books', 'title author')
       .populate('items.book', 'title author');
     return res.status(200).json(orders);
   } catch (err) {
@@ -53,6 +55,7 @@ const getAllOrders = async (req, res) => {
   try {
     const orders = await Order.find()
       .populate('user', 'name email')
+      .populate('books', 'title author')
       .populate('items.book', 'title author');
     return res.status(200).json(orders);
   } catch (err) {
