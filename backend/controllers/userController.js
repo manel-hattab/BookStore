@@ -92,13 +92,13 @@ const deleteUser = async (req, res) => {
     if (req.params.id === req.user._id.toString()) {
       return res.status(400).json({ message: 'Vous ne pouvez pas supprimer votre compte' });
     }
-        // Refusé s'il reste au moins une commande non annulée
-    const blockingOrder = await Order.exists({
+        // Refusé tant qu'une commande est en cours
+    const activeOrder = await Order.exists({
       user: req.params.id,
-      status: { $ne: 'annulee' }
+      status: { $in: ['en_attente', 'confirmee', 'expediee'] }
     });
-    if (blockingOrder) {
-      return res.status(400).json({ message: 'Cet utilisateur a des commandes non annulées' });
+    if (activeOrder) {
+      return res.status(400).json({ message: 'Cet utilisateur a une commande en cours' });
     }
 
     const user = await User.findByIdAndDelete(req.params.id);
